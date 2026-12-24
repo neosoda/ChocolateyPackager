@@ -112,7 +112,8 @@ jobs:
           }
           gh release view "$tag" --repo "$env:GITHUB_REPOSITORY" 2>$null
           if ($LASTEXITCODE -eq 0) {
-            throw "Release $tag already exists; refusing to overwrite an existing release"
+            Write-Host "::notice::Release $tag already exists; nothing to publish (existing assets are never overwritten)."
+            exit 0
           }
           gh release create "$tag" "dist/win-x64/ChocolateyPackager.exe" "dist/win-x64/ChocolateyPackager.exe.sha256" --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --prerelease --title "Chocolatey Packager v0.4.0-beta.1 — EXE Windows autonome" --notes-file "docs/RELEASE_NOTES_0.4.0-beta.1.md"
           if ($LASTEXITCODE -ne 0) { throw "Failed to publish release $tag" }
